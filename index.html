@@ -33,6 +33,10 @@
         <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M16.5 7.5v.01" /></symbol>
         <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></symbol>
+        <!-- TAK contact: a dot in the team color with a white heading arrow just clear of it. Points along +x. -->
+        <symbol id="m-contact" viewBox="-14 -14 28 28"><circle r="4.2" fill="currentColor" stroke="#0b1118" stroke-width="0.7" /><path d="M11.4 0 L7.3 -2.9 L7.3 2.9 Z" fill="#fff" stroke="#0b1118" stroke-width="0.6" stroke-linejoin="round" /></symbol>
+        <symbol id="m-rotor" viewBox="-17 -17 34 34"><g stroke-linejoin="round" stroke-linecap="round"><g fill="#1fbf4a" stroke="#0b1118" stroke-width="1.1"><rect x="-6.2" y="8.4" width="12.4" height="2.6" rx="0.6" /><rect x="-1.5" y="-1" width="3" height="15" rx="0.8" /><rect x="-4.6" y="-12" width="9.2" height="10.4" rx="3.4" /></g><path d="M0 -1 V-15.4 M0 -1 L-12.4 4 M0 -1 L12.4 4" fill="none" stroke="#0b1118" stroke-width="3.4" /><path d="M0 -1 V-15.4 M0 -1 L-12.4 4 M0 -1 L12.4 4" fill="none" stroke="#fff" stroke-width="1.7" /></g></symbol>
+        <symbol id="m-call-fire" viewBox="-7.5 -7.5 15 15"><rect x="-6.5" y="-6.5" width="13" height="13" rx="3" fill="#9a3412" /><rect x="-5.5" y="-5.5" width="11" height="11" rx="2.4" fill="#ea580c" stroke="#fff" stroke-width="1.1" /><path d="M-3.3 0.2 L0 -3 L3.3 0.2 H2.4 V3 H-2.4 V0.2 Z" fill="#fff" /><path d="M0 0 C0.9 0.7 1.1 1.2 1.1 1.8 A1.1 1.1 0 0 1 -1.1 1.8 C-1.1 1.2 -0.6 0.9 0 0 Z" fill="#ea580c" /></symbol>
         <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></symbol>
     </svg>
 
@@ -40,7 +44,7 @@
         <nav class="container nav-inner" aria-label="Main">
             <div class="nav-start">
                 <a href="#home" class="nav-brand" aria-label="CloudTAK home">
-                    <img src="/cloudtak-text.svg" alt="CloudTAK" width="211" height="26">
+                    <img src="/cloudtak-text.svg" alt="CloudTAK" width="162" height="20">
                 </a>
                 <div class="nav-partners">
                     <a href="https://dfpc.colorado.gov/" title="Colorado Division of Fire Prevention and Control">
@@ -73,6 +77,19 @@
 
     <main>
         <section id="home" class="hero">
+            <!-- Made-up units and calls, drawn the way CloudTAK draws live data. They name no agency. -->
+            <div class="hero-markers" aria-hidden="true">
+                <span class="zone" style="left: 14%; top: 235px; --zone: #3b82f6"><svg width="140" height="90" viewBox="0 0 140 90"><path d="M6 10 L122 6 L134 52 L88 84 L10 70 Z"/></svg><b>Staging Area</b></span>
+                <span class="zone" style="left: 92%; top: 270px; --zone: #ef4444"><svg width="190" height="150" viewBox="0 0 190 150"><path d="M10 22 L118 8 L182 40 L176 118 L92 142 L14 108 Z"/></svg><b style="translate: -8px 42px">Evacuation Zone</b></span>
+                <span class="marker" style="left: 9%; top: 160px; --team: #22d3ee"><svg class="contact" style="rotate: 160deg"><use href="#m-contact"/></svg>ENGINE 21</span>
+                <span class="marker" style="left: 5%; top: 350px; --team: #fb923c"><svg class="contact" style="rotate: 20deg"><use href="#m-contact"/></svg>BRUSH 3</span>
+                <span class="marker" style="left: 11%; top: 470px; --team: #4ade80"><svg class="contact" style="rotate: -40deg"><use href="#m-contact"/></svg>MEDIC 4</span>
+                <span class="marker" style="left: 88%; top: 150px"><svg class="rotor" style="rotate: 60deg"><use href="#m-rotor"/></svg>AIR 51</span>
+                <span class="marker" style="left: 83%; top: 280px; --team: #a855f7"><svg class="contact" style="rotate: -110deg"><use href="#m-contact"/></svg>COMMAND 6</span>
+                <span class="marker" style="left: 94%; top: 300px"><svg><use href="#m-call-fire"/></svg>Structure Fire</span>
+                <span class="marker" style="left: 87%; top: 450px; --team: #3b82f6"><svg class="contact" style="rotate: 200deg"><use href="#m-contact"/></svg>PATROL 14</span>
+            </div>
+
             <div class="container">
                 <div class="hero-copy">
 
@@ -101,10 +118,10 @@
 
             <div class="hero-visual">
                 <img
-                    src="/mockup.webp"
-                    alt="CloudTAK on a laptop showing a login screen, a 3D terrain view, and a live incident map"
-                    width="1800"
-                    height="973"
+                    src="/mockup-devices.webp"
+                    alt="CloudTAK on a tablet, a laptop, and a phone, showing a satellite map of Colorado with unit markers, a dark map with weather radar, and a 3D terrain view"
+                    width="2080"
+                    height="1187"
                     fetchpriority="high"
                 >
             </div>
@@ -121,7 +138,6 @@
         <section id="features" class="section section-alt">
             <div class="container">
                 <div class="section-head">
-                    <span class="kicker">Features</span>
                     <h2>What you get</h2>
                 </div>
 
@@ -133,7 +149,7 @@
                             <a href="https://docs.cloudtak.io/user/" class="card-link">User guide <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                         </div>
                         <div class="tile-visual">
-                            <img class="shot shot-map" src="/features/map.webp" alt="CloudTAK map showing wildfire incidents, a 911 call, and unit positions over satellite imagery" width="1920" height="1106" loading="lazy">
+                            <img class="shot shot-map" src="/features/map.webp" alt="CloudTAK showing a map of Colorado with weather radar and the positions of units across the state" width="1366" height="841" loading="lazy">
                         </div>
                     </article>
 
@@ -200,10 +216,9 @@
             </div>
         </section>
 
-        <section id="download" class="section download">
+        <section id="download" class="section">
             <div class="container">
                 <div class="section-head">
-                    <span class="kicker">Get CloudTAK</span>
                     <h2>On your phone, tablet, or browser</h2>
                     <p>Install the app from your store, or scan a code with your phone's camera. Then connect to your agency's CloudTAK server and sign in.</p>
                 </div>
@@ -244,7 +259,6 @@
         <section id="integrations" class="section section-alt">
             <div class="container">
                 <div class="section-head">
-                    <span class="kicker">Integrations</span>
                     <h2>Bring outside data into TAK</h2>
                     <p>Most of the data an incident needs does not start out as TAK data. CloudTAK runs small ETL tasks on a schedule that fetch from an outside source, convert it to Cursor on Target, and push it to your TAK Server. There are over forty maintained integrations, including:</p>
                 </div>
@@ -271,13 +285,12 @@
         <section id="technology" class="section">
             <div class="container">
                 <div class="section-head">
-                    <span class="kicker">Technology</span>
                     <h2>How it works</h2>
                 </div>
 
                 <div class="split">
                     <div class="frame">
-                        <video src="/demo.mp4" width="1280" height="720" loop autoplay muted playsinline></video>
+                        <video src="/demo.mp4" width="1440" height="1080" loop autoplay muted playsinline></video>
                     </div>
 
                     <ul class="checks">
@@ -305,7 +318,6 @@
         <section id="users" class="section section-alt">
             <div class="container">
                 <div class="section-head">
-                    <span class="kicker">In the field</span>
                     <h2>Who runs it</h2>
                 </div>
 
@@ -350,7 +362,6 @@
         <section id="license" class="section">
             <div class="container narrow">
                 <div class="section-head">
-                    <span class="kicker">License</span>
                     <h2>Free software, built in the open</h2>
                 </div>
 
