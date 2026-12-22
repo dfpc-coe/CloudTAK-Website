@@ -898,6 +898,203 @@ button:focus-visible {
     font-size: 1.1rem;
 }
 
+/* Document pages */
+
+.page-head {
+    position: relative;
+    isolation: isolate;
+    padding: calc(var(--nav-height) + 80px) 0 72px;
+}
+
+.page-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(50% 70% at 20% 0%, rgba(255, 152, 32, 0.14), transparent 70%);
+}
+
+.page-head h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 750;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+}
+
+.page-head .lede {
+    max-width: 680px;
+    margin-top: 20px;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: var(--muted);
+}
+
+.page-head .actions {
+    justify-content: flex-start;
+    margin-top: 32px;
+}
+
+.page-meta {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.doc-section {
+    padding: 72px 0 104px;
+    border-bottom: 0;
+}
+
+.doc {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+}
+
+.toc {
+    position: sticky;
+    top: calc(var(--nav-height) + 32px);
+    font-size: 15px;
+}
+
+.section .toc h2 {
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.toc ul {
+    display: grid;
+    gap: 2px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-left: 1px solid var(--border-strong);
+}
+
+.toc a {
+    display: block;
+    padding: 6px 16px;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    color: var(--muted);
+}
+
+.toc a:hover {
+    color: var(--text);
+    border-left-color: var(--gold);
+    text-decoration: none;
+}
+
+.doc-body {
+    max-width: 800px;
+}
+
+.doc-body > section + section {
+    margin-top: 64px;
+    padding-top: 64px;
+    border-top: 1px solid var(--border);
+}
+
+.section .doc-body h2 {
+    margin-bottom: 16px;
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+}
+
+.doc-body p {
+    color: var(--muted);
+}
+
+.doc-body strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.doc-body .note {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.defs {
+    display: grid;
+    gap: 22px;
+    margin: 28px 0 0;
+}
+
+.defs dt {
+    margin-bottom: 4px;
+    font-weight: 650;
+}
+
+.defs dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+.table-wrap {
+    margin-top: 28px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.matrix {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 15.5px;
+    text-align: left;
+}
+
+.matrix th,
+.matrix td {
+    padding: 18px 20px;
+    vertical-align: top;
+}
+
+.matrix thead th {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.matrix tbody tr {
+    border-top: 1px solid var(--border);
+}
+
+.matrix tbody th {
+    font-weight: 650;
+}
+
+.matrix td {
+    color: var(--muted);
+}
+
+.matrix .payout {
+    color: var(--gold);
+    font-weight: 650;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.matrix .payout small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.channels {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 28px;
+}
+
 /* Footer */
 
 .footer {
@@ -1022,8 +1219,19 @@ button:focus-visible {
     }
 
     .grid-3,
-    .split {
+    .split,
+    .doc,
+    .channels {
         grid-template-columns: 1fr;
+    }
+
+    .doc {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .toc {
+        position: static;
     }
 
     .bento {

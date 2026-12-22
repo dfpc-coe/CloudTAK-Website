@@ -3,255 +3,279 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CloudTAK - Responsible Disclosure">
+    <meta name="description" content="CloudTAK security: how to report a vulnerability, what is in scope, and how bounties are paid.">
+    <meta name="theme-color" content="#090c11">
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cloudtak.io/security.html">
+    <meta property="og:title" content="CloudTAK Security">
+    <meta property="og:description" content="How to report a vulnerability in CloudTAK, what is in scope, and how bounties are paid.">
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <title>CloudTAK - Security</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0d0d0d;
-            color: #e0e0e0;
-        }
-        .gradient-text {
-            background: linear-gradient(90deg, #6366f1, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+    <link rel="stylesheet" href="/src/style.css">
 </head>
-<body class="antialiased">
-    <!-- Header -->
-    <header class="bg-gray-900 shadow-lg py-4 px-6 md:px-12 fixed w-full z-50">
-        <nav class="container mx-auto flex justify-between items-center">
-            <div class="flex items-center select-none">
-                <a href="/" class="flex text-gray-300 hover:text-white transition duration-200">
-                    <img src="./public/dfpc.svg" alt="Department of Fire Prevention and Control Logo" class="h-10 w-10 mr-3">
-                    <img src="./public/coelogo.svg" alt="Center of Excellence Logo" class="h-10 w-10 mr-3">
-                    <img src="./public/cloudtak.svg" alt="CloudTAK" class="h-10 w-10 mr-3">
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.079 5.999l.239 .012c1.43 .097 3.434 1.013 4.508 2.586a1 1 0 0 1 -.344 1.44c-.05 .028 -.372 .158 -.497 .217a4.15 4.15 0 0 0 -.722 .431c-.614 .461 -.948 1.009 -.942 1.694c.01 .885 .339 1.454 .907 1.846c.208 .143 .436 .253 .666 .33c.126 .043 .426 .116 .444 .122a1 1 0 0 1 .662 .942c0 2.621 -3.04 6.381 -5.286 6.381c-.79 0 -1.272 -.091 -1.983 -.315l-.098 -.031c-.463 -.146 -.702 -.192 -1.133 -.192c-.52 0 -.863 .06 -1.518 .237l-.197 .053c-.575 .153 -.964 .226 -1.5 .248c-2.749 0 -5.285 -5.093 -5.285 -9.072c0 -3.87 1.786 -6.92 5.286 -6.92c.297 0 .598 .045 .909 .128c.403 .107 .774 .26 1.296 .508c.787 .374 .948 .44 1.009 .44h.016c.03 -.003 .128 -.047 1.056 -.457c1.061 -.467 1.864 -.685 2.746 -.616l-.24 -.012z" /><path d="M14 1a1 1 0 0 1 1 1a3 3 0 0 1 -3 3a1 1 0 0 1 -1 -1a3 3 0 0 1 3 -3z" /></symbol>
+        <symbol id="i-google-play" viewBox="0 0 24 24"><path d="M4 3.71v16.58a.7 .7 0 0 0 1.05 .606l14.622 -8.42a.55 .55 0 0 0 0 -.953l-14.622 -8.419a.7 .7 0 0 0 -1.05 .607l0 -.001" /><path d="M15 9l-10.5 11.5" /><path d="M4.5 3.5l10.5 11.5" /></symbol>
+        <symbol id="i-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M16.5 7.5v.01" /></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></symbol>
+    </svg>
+
+    <header class="nav">
+        <nav class="container nav-inner" aria-label="Main">
+            <div class="nav-start">
+                <a href="/" class="nav-brand" aria-label="CloudTAK home">
+                    <img src="/cloudtak-text.svg" alt="CloudTAK" width="211" height="26">
                 </a>
+                <div class="nav-partners">
+                    <a href="https://dfpc.colorado.gov/" title="Colorado Division of Fire Prevention and Control">
+                        <img src="/dfpc.svg" alt="Colorado Division of Fire Prevention and Control">
+                    </a>
+                    <a href="https://www.cofiretech.org/" title="Center of Excellence for Advanced Technology Aerial Firefighting">
+                        <img src="/coelogo.svg" alt="Center of Excellence for Advanced Technology Aerial Firefighting">
+                    </a>
+                </div>
             </div>
-            <div class="hidden md:flex space-x-8 select-none">
-                <a href="/#capabilities" class="text-gray-300 hover:text-white transition duration-200">Capabilities</a>
-                <a href="/#technology" class="text-gray-300 hover:text-white transition duration-200">Technology</a>
-                <a href="/#applications" class="text-gray-300 hover:text-white transition duration-200">Applications</a>
-                <a href="/#pricing" class="text-gray-300 hover:text-white transition duration-200">Pricing</a>
-                <a href="/#contact" class="text-gray-300 hover:text-white transition duration-200">Contact</a>
-                <a href="https://docs.cloudtak.io/docs/index.html" class="flex text-gray-300 hover:text-white transition duration-200">
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-book"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /><path d="M3 6l0 13" /><path d="M12 6l0 13" /><path d="M21 6l0 13" /></svg>
-                    <span class='ms-2'>Docs</span>
+
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+                <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+            </button>
+
+            <div id="nav-links" class="nav-links">
+                <a href="/#features">Features</a>
+                <a href="/#integrations">Integrations</a>
+                <a href="/#technology">How it works</a>
+                <a href="/#users">Who runs it</a>
+                <a href="https://docs.cloudtak.io/">Docs</a>
+                <a href="https://github.com/dfpc-coe/CloudTAK" class="icon-only" title="CloudTAK on GitHub" aria-label="CloudTAK on GitHub">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
                 </a>
-                <a
-                    href='https://github.com/dfpc-coe/CloudTAK'
-                    title='Open In Github'
-                    class="text-gray-300 hover:text-white transition duration-200"
-                >
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-github"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg>
-                </a>
-            </div>
-            <!-- Mobile Menu Button -->
-            <div class="md:hidden">
-                <button
-                    id="mobile-menu-button"
-                    alt="Toggle Mobile Menu"
-                    class="text-gray-300 hover:text-white focus:outline-none"
-                >
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
+                <a href="https://github.com/dfpc-coe/CloudTAK" class="text-only">GitHub</a>
+                <a href="/#download" class="btn btn-primary btn-small">Get the app</a>
             </div>
         </nav>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden hidden bg-gray-900 mt-4 py-2 rounded-lg shadow-lg">
-            <a href="/#capabilities" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md">Capabilities</a>
-            <a href="/#technology" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md">Technology</a>
-            <a href="/#applications" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md">Applications</a>
-            <a href="/#pricing" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md">Pricing</a>
-            <a href="/#contact" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md">Contact</a>
-            <a href="https://docs.cloudtak.io/docs/index.html" class="block px-4 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-md">Docs</a>
-        </div>
     </header>
 
     <main>
-        <!-- Security Disclosure Content -->
-        <section class="pt-32 pb-20 bg-gray-900 min-h-screen">
-            <div class="container mx-auto px-6 max-w-4xl">
-                <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
-                    <span class="gradient-text">Responsible Disclosure</span>
-                </h1>
-                <p class="text-gray-400 mb-12">
-                    Last updated: December 22, 2026
+        <section class="page-head">
+            <div class="container">
+                <span class="kicker">Security</span>
+                <h1>Responsible Disclosure</h1>
+                <p class="lede">
+                    If you believe you have found a security vulnerability in CloudTAK, please let us know right away. We pay independent researchers for qualifying reports, up to $1,000 USD for a single vulnerability.
                 </p>
-
-                <!-- Intro blurb -->
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-12">
-                    <p class="text-gray-300 leading-relaxed">
-                        We deeply appreciate the efforts of independent security researchers in helping us keep our systems and users safe. This document outlines our vulnerability reward matrix, detailing the severity levels, examples of qualifying exploits, and the corresponding payout tiers. <strong class="text-white">The maximum reward for a single vulnerability submission is $1,000 USD.</strong>
-                    </p>
+                <div class="actions">
+                    <a href="#reporting" class="btn btn-primary">Submit a report</a>
+                    <a href="#rewards" class="btn btn-ghost">Reward matrix</a>
                 </div>
+                <p class="page-meta">Last updated: December 22, 2026</p>
+            </div>
+        </section>
 
-                <!-- Scope Section -->
-                <div class="border-t border-gray-700 pt-10 mb-12">
-                    <h2 class="text-2xl font-bold text-white mb-4">Program Scope</h2>
-                    <p class="text-gray-300 leading-relaxed mb-6">All vulnerabilities may be reported, but the following conditions must be met to be considered <strong class="text-white">in-scope</strong> for a potential monetary payout.</p>
-                    <ul class="text-gray-300 leading-relaxed space-y-4 list-none">
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">GitHub Projects:</strong> The affected project must be hosted under the <a href="https://github.com/dfpc-coe" class="text-indigo-400 hover:text-indigo-300 transition duration-200">github.com/dfpc-coe</a> organization. If the vulnerability exists in a third-party library, it must be demonstrably exploitable via the CloudTAK project and not merely a theoretical exploit in a library that CloudTAK happens to use.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">Production Environments:</strong> Any vulnerability found on <strong class="text-white">cotak.gov</strong> or any of its subdomains qualifies as in-scope.</span>
-                        </li>
+        <section class="section section-alt doc-section">
+            <div class="container doc">
+                <nav class="toc" aria-label="On this page">
+                    <h2>On this page</h2>
+                    <ul>
+                        <li><a href="#scope">Program scope</a></li>
+                        <li><a href="#rewards">Reward matrix</a></li>
+                        <li><a href="#rules">Rules and conditions</a></li>
+                        <li><a href="#payment">Payment</a></li>
+                        <li><a href="#reporting">Reporting</a></li>
                     </ul>
-                </div>
+                </nav>
 
-                <!-- Severity Matrix Table -->
-                <div class="border-t border-gray-700 pt-10 mb-12">
-                    <h2 class="text-2xl font-bold text-white mb-6">Vulnerability Reward Matrix</h2>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="border-b border-gray-700">
-                                    <th class="py-3 px-4 text-white font-semibold">Severity</th>
-                                    <th class="py-3 px-4 text-white font-semibold">Payout (USD)</th>
-                                    <th class="py-3 px-4 text-white font-semibold">Description & Examples</th>
-                                </tr>
-                            </thead>
-                            <tbody class="text-gray-300">
-                                <tr class="border-b border-gray-800">
-                                    <td class="py-4 px-4 font-semibold text-white">Critical</td>
-                                    <td class="py-4 px-4"><strong class="text-white">$800 - $1,000</strong></td>
-                                    <td class="py-4 px-4 leading-relaxed">Vulnerabilities that cause a privilege escalation from unprivileged to admin, allow for Remote Code Execution (RCE), result in full system compromise, or enable SQL injection exposing sensitive Personally Identifiable Information (PII) or financial data.</td>
-                                </tr>
-                                <tr class="border-b border-gray-800">
-                                    <td class="py-4 px-4 font-semibold text-white">High</td>
-                                    <td class="py-4 px-4"><strong class="text-white">$300 - $799</strong></td>
-                                    <td class="py-4 px-4 leading-relaxed">Significant vulnerabilities that compromise data or bypass security controls. Examples include Stored Cross-Site Scripting (XSS), bypassing authentication/authorization for non-admin accounts, demonstrable Server-Side Request Forgery (SSRF), or exposure of non-public user data.</td>
-                                </tr>
-                                <tr class="border-b border-gray-800">
-                                    <td class="py-4 px-4 font-semibold text-white">Medium</td>
-                                    <td class="py-4 px-4"><strong class="text-white">$100 - $299</strong></td>
-                                    <td class="py-4 px-4 leading-relaxed">Exploits that require user interaction or specific configurations to execute. Examples include Reflected Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF) on sensitive actions, Subdomain Takeover, or misconfigurations leading to limited data exposure.</td>
-                                </tr>
-                                <tr class="border-b border-gray-800">
-                                    <td class="py-4 px-4 font-semibold text-white">Low</td>
-                                    <td class="py-4 px-4"><strong class="text-white">$25 - $99</strong></td>
-                                    <td class="py-4 px-4 leading-relaxed">Issues that pose a minor security risk or require extremely unlikely circumstances to exploit. Examples include Open Redirects, minor misconfigurations, or informational disclosures (e.g., detailed server version banners, internal IP addresses).</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-4 px-4 font-semibold text-white">Info</td>
-                                    <td class="py-4 px-4"><strong class="text-white">$0 (Swag / Hall of Fame)</strong></td>
-                                    <td class="py-4 px-4 leading-relaxed">Non-exploitable bugs that present a theoretical security risk, best-practice suggestions, SSL/TLS configuration issues, or issues explicitly listed as out-of-scope.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                <div class="doc-body">
+                    <section id="scope">
+                        <h2>Program scope</h2>
+                        <p>All vulnerabilities may be reported, but the following conditions must be met to be considered <strong>in-scope</strong> for a potential monetary payout.</p>
+                        <dl class="defs">
+                            <div>
+                                <dt>GitHub projects</dt>
+                                <dd>The affected project must be hosted under the <a href="https://github.com/dfpc-coe">github.com/dfpc-coe</a> organization. If the vulnerability exists in a third-party library, it must be demonstrably exploitable via the CloudTAK project and not merely a theoretical exploit in a library that CloudTAK happens to use.</dd>
+                            </div>
+                            <div>
+                                <dt>Production environments</dt>
+                                <dd>Any vulnerability found on <strong>cotak.gov</strong> or any of its subdomains qualifies as in-scope.</dd>
+                            </div>
+                        </dl>
+                    </section>
 
-                <!-- Rules and Conditions -->
-                <div class="border-t border-gray-700 pt-10">
-                    <h2 class="text-2xl font-bold text-white mb-6">General Program Rules & Conditions</h2>
-                    <ul class="text-gray-300 leading-relaxed space-y-4 list-none">
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">Assessment:</strong> The CloudTAK team reserves the right to determine whether a reported vulnerability is in-scope, and to determine if and how much a payout is made. Payout decisions are based on the true impact, exploitability, and complexity of the reported vulnerability.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">Payment:</strong> Payouts are made exclusively through <a href="https://github.com/sponsors" class="text-indigo-400 hover:text-indigo-300 transition duration-200" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>. Researchers must have a GitHub Sponsors profile enabled on their account to receive a reward; no other payment methods are available.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">First to Report:</strong> To qualify for a reward, you must be the first researcher to report the specific vulnerability. Duplicate reports will not be rewarded.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">Confidentiality:</strong> Vulnerabilities must be reported securely and confidentially. Public disclosure before remediation will disqualify you from receiving a bounty.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">Prohibited Actions:</strong> Social engineering (including phishing), physical attacks against our employees or infrastructure, and automated scanning using disruptive tools are strictly prohibited and ineligible for rewards.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">Out of Scope:</strong> Denial of Service (DoS/DDoS) attacks, brute-force attacks, and spam are strictly out of scope.</span>
-                        </li>
-                    </ul>
-                </div>
+                    <section id="rewards">
+                        <h2>Reward matrix</h2>
+                        <p>Payout decisions are based on the true impact, exploitability, and complexity of the reported vulnerability. The maximum reward for a single vulnerability submission is $1,000 USD.</p>
+                        <div class="table-wrap">
+                            <table class="matrix">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Severity</th>
+                                        <th scope="col">Payout (USD)</th>
+                                        <th scope="col">Description and examples</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Critical</th>
+                                        <td class="payout">$800 &ndash; $1,000</td>
+                                        <td>Vulnerabilities that cause a privilege escalation from unprivileged to admin, allow for Remote Code Execution (RCE), result in full system compromise, or enable SQL injection exposing sensitive Personally Identifiable Information (PII) or financial data.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">High</th>
+                                        <td class="payout">$300 &ndash; $799</td>
+                                        <td>Significant vulnerabilities that compromise data or bypass security controls. Examples include Stored Cross-Site Scripting (XSS), bypassing authentication/authorization for non-admin accounts, demonstrable Server-Side Request Forgery (SSRF), or exposure of non-public user data.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Medium</th>
+                                        <td class="payout">$100 &ndash; $299</td>
+                                        <td>Exploits that require user interaction or specific configurations to execute. Examples include Reflected Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF) on sensitive actions, Subdomain Takeover, or misconfigurations leading to limited data exposure.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Low</th>
+                                        <td class="payout">$25 &ndash; $99</td>
+                                        <td>Issues that pose a minor security risk or require extremely unlikely circumstances to exploit. Examples include Open Redirects, minor misconfigurations, or informational disclosures (e.g., detailed server version banners, internal IP addresses).</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Info</th>
+                                        <td class="payout">$0 <small>Swag / Hall of Fame</small></td>
+                                        <td>Non-exploitable bugs that present a theoretical security risk, best-practice suggestions, SSL/TLS configuration issues, or issues explicitly listed as out-of-scope.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="note">All payout amounts are in USD.</p>
+                    </section>
 
-                <!-- Reporting -->
-                <div class="border-t border-gray-700 pt-10">
-                    <h2 class="text-2xl font-bold text-white mb-4">Reporting</h2>
-                    <p class="text-gray-300 leading-relaxed mb-6">Vulnerabilities can be submitted through either of the following channels:</p>
-                    <ul class="text-gray-300 leading-relaxed space-y-4 list-none">
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">Email:</strong> Send a detailed report to <a href="mailto:support@cotak.gov" class="text-indigo-400 hover:text-indigo-300 transition duration-200">support@cotak.gov</a>. Please include steps to reproduce, potential impact, and any supporting evidence.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <span class="shrink-0 w-2 h-2 rounded-full bg-indigo-500 self-start mt-2"></span>
-                            <span><strong class="text-white">GitHub Private Vulnerability Reporting:</strong> Submit directly through GitHub's private vulnerability reporting feature on the relevant repository. See <a href="https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately" class="text-indigo-400 hover:text-indigo-300 transition duration-200" target="_blank" rel="noopener noreferrer">GitHub's documentation</a> for instructions.</span>
-                        </li>
-                    </ul>
-                </div>
+                    <section id="rules">
+                        <h2>Rules and conditions</h2>
+                        <dl class="defs">
+                            <div>
+                                <dt>Assessment</dt>
+                                <dd>The CloudTAK team reserves the right to determine whether a reported vulnerability is in-scope, and to determine if and how much a payout is made.</dd>
+                            </div>
+                            <div>
+                                <dt>First to report</dt>
+                                <dd>To qualify for a reward, you must be the first researcher to report the specific vulnerability. Duplicate reports will not be rewarded.</dd>
+                            </div>
+                            <div>
+                                <dt>Confidentiality</dt>
+                                <dd>Vulnerabilities must be reported securely and confidentially. Public disclosure before remediation will disqualify you from receiving a bounty.</dd>
+                            </div>
+                            <div>
+                                <dt>Prohibited actions</dt>
+                                <dd>Social engineering (including phishing), physical attacks against our employees or infrastructure, and automated scanning using disruptive tools are strictly prohibited and ineligible for rewards.</dd>
+                            </div>
+                            <div>
+                                <dt>Out of scope</dt>
+                                <dd>Denial of Service (DoS/DDoS) attacks, brute-force attacks, and spam are strictly out of scope.</dd>
+                            </div>
+                        </dl>
+                    </section>
 
+                    <section id="payment">
+                        <h2>Payment</h2>
+                        <p>Payouts are made exclusively through <a href="https://github.com/sponsors">GitHub Sponsors</a>. Researchers must have a GitHub Sponsors profile enabled on their account to receive a reward; no other payment methods are available.</p>
+                    </section>
+
+                    <section id="reporting">
+                        <h2>Reporting</h2>
+                        <p>Vulnerabilities can be submitted through either of the following channels. Please include steps to reproduce, potential impact, and any supporting evidence.</p>
+                        <div class="grid channels">
+                            <div class="card">
+                                <h3>Email</h3>
+                                <p>Send a detailed report to the COTAK team.</p>
+                                <a class="card-link" href="mailto:support@cotak.gov">support@cotak.gov <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                            </div>
+                            <div class="card">
+                                <h3>GitHub</h3>
+                                <p>Use private vulnerability reporting on the relevant repository.</p>
+                                <a class="card-link" href="https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately">How to report privately <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 py-10 px-6 border-t border-gray-800">
-        <div class="container mx-auto text-center text-gray-400">
-            <div class="flex flex-wrap justify-center space-x-6 mb-6">
-                <a href="/#capabilities" class="hover:text-white transition duration-200">Capabilities</a>
-                <a href="/#technology" class="hover:text-white transition duration-200">Technology</a>
-                <a href="/#applications" class="hover:text-white transition duration-200">Applications</a>
-                <a href="/#pricing" class="hover:text-white transition duration-200">About</a>
-                <a href="/#contact" class="hover:text-white transition duration-200">Contact</a>
-                <a href="https://docs.cloudtak.io/docs/index.html" class="hover:text-white transition duration-200">Documentation</a>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="/cloudtak-text.svg" alt="CloudTAK" width="211" height="26">
+                    <p>An open source TAK client for the browser, iPhone, iPad, and Android.</p>
+                </div>
+
+                <div class="footer-cols">
+                    <div>
+                        <h3>Get CloudTAK</h3>
+                        <ul>
+                            <li><a href="https://apps.apple.com/us/app/cloudtak/id6773467848">App Store</a></li>
+                            <li><a href="https://play.google.com/store/apps/details?id=io.cloudtak.app">Google Play</a></li>
+                            <li><a href="https://docs.cloudtak.io/deploy/">Deploy a server</a></li>
+                            <li><a href="https://github.com/dfpc-coe/CloudTAK/releases">Releases</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Product</h3>
+                        <ul>
+                            <li><a href="/#features">Features</a></li>
+                            <li><a href="/#integrations">Integrations</a></li>
+                            <li><a href="/#technology">How it works</a></li>
+                            <li><a href="/#users">Who runs it</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="https://docs.cloudtak.io/">Documentation</a></li>
+                            <li><a href="https://github.com/dfpc-coe/CloudTAK">GitHub</a></li>
+                            <li><a href="/privacy.html">Privacy</a></li>
+                            <li><a href="/security.html">Security</a></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <div class="flex justify-center space-x-4 mb-6">
-                <a href="https://www.facebook.com/COEATAF/" class="text-gray-400 hover:text-white transition duration-200">
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-facebook"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>
-                </a>
-                <a href="https://www.instagram.com/cofiretech?igsh=MXB3a2hqdTQ4bW1xMQ==" class="text-gray-400 hover:text-white transition duration-200">
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-instagram"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M16.5 7.5v.01" /></svg>
-                </a>
-                <a href="https://www.linkedin.com/company/cofiretech/" class="text-gray-400 hover:text-white transition duration-200">
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg>
-                </a>
-                <a href="http://www.youtube.com/@coetak" class="text-gray-400 hover:text-white transition duration-200">
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
-                </a>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 State of Colorado. All rights reserved.</p>
+                <div class="social">
+                    <a href="https://www.facebook.com/COEATAF/" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+                    <a href="https://www.instagram.com/cofiretech?igsh=MXB3a2hqdTQ4bW1xMQ==" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                    <a href="https://www.linkedin.com/company/cofiretech/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                    <a href="http://www.youtube.com/@coetak" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+                </div>
             </div>
-            <p>&copy; 2026 State of Colorado. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
+        const toggle = document.getElementById('nav-toggle');
+        const links = document.getElementById('nav-links');
 
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+        function setMenu(open) {
+            links.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+
+        toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
 
         document.addEventListener('click', (event) => {
-            const isClickInside = mobileMenu.contains(event.target) || mobileMenuButton.contains(event.target);
-            if (!isClickInside && !mobileMenu.classList.contains('hidden')) {
-                mobileMenu.classList.add('hidden');
-            }
+            if (toggle.contains(event.target)) return;
+            if (!links.contains(event.target) || event.target.closest('a')) setMenu(false);
         });
     </script>
 </body>
