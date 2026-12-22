@@ -121,8 +121,13 @@ button:focus-visible {
     gap: 24px;
 }
 
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
 .nav-brand img {
-    height: 26px;
+    height: 20px;
     width: auto;
 }
 
@@ -248,14 +253,12 @@ button:focus-visible {
     border-radius: 14px;
     color: #0a0d12;
     background: #fff;
-    box-shadow: 0 10px 30px -12px rgba(255, 206, 4, 0.45);
-    transition: transform 0.15s, box-shadow 0.15s;
+    transition: transform 0.15s;
 }
 
 .store-btn:hover {
     text-decoration: none;
     transform: translateY(-2px);
-    box-shadow: 0 16px 36px -12px rgba(255, 206, 4, 0.6);
 }
 
 .store-btn .icon {
@@ -283,35 +286,114 @@ button:focus-visible {
     letter-spacing: -0.01em;
 }
 
-/* Hero */
+/* Map texture */
 
-.hero {
+.hero,
+.page-head {
     position: relative;
-    padding: calc(var(--nav-height) + 72px) 0 0;
     overflow: hidden;
     isolation: isolate;
 }
 
-.hero::before {
+.hero::before,
+.page-head::before {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -2;
-    background: url('/header.webp') center / cover no-repeat;
-    opacity: 0.2;
-    filter: blur(6px);
-    mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+    z-index: -1;
+    background: center / cover no-repeat;
 }
 
+/* USDA/USGS National Map orthoimagery of downtown Denver, Colorado. */
+.hero::before {
+    background-image: url('/hero-map.avif');
+    filter: saturate(0.7);
+}
+
+/* Sits over the map and the markers, so it darkens both together and fades them into the page. */
 .hero::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-        radial-gradient(60% 50% at 50% 0%, rgba(255, 152, 32, 0.2), transparent 70%),
-        radial-gradient(40% 35% at 50% 78%, rgba(255, 206, 4, 0.1), transparent 70%);
+    background: linear-gradient(to bottom, rgb(9 12 17 / 0.78) 30%, var(--bg) 92%);
+}
+
+/* CloudTAK "Commander" basemap of downtown Denver. Map data: OpenMapTiles, OpenStreetMap contributors. */
+.page-head::before {
+    background-image: url('/commander-map.avif');
+    opacity: 0.2;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+}
+
+/* Hero */
+
+.hero {
+    padding: calc(var(--nav-height) + 72px) 0 0;
+}
+
+/* TAK contacts and calls scattered over the hero map. Decorative only. */
+.hero-markers {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.marker,
+.zone {
+    position: absolute;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 1px 0 #0b1118, -1px 0 #0b1118, 0 1px #0b1118, 0 -1px #0b1118, 1px 1px #0b1118, -1px -1px #0b1118, 1px -1px #0b1118, -1px 1px #0b1118;
+}
+
+.marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+/* A drawn shape: straight edges between clicked points, a translucent fill, and its name in the middle. */
+.zone {
+    display: grid;
+    place-items: center;
+}
+
+.zone > * {
+    grid-area: 1 / 1;
+}
+
+.zone path {
+    fill: var(--zone);
+    fill-opacity: 0.35;
+    stroke: var(--zone);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.marker svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* The contact's box leaves room for the heading arrow at any rotation, so pull the callsign up under the dot. */
+.marker .contact {
+    width: 42px;
+    height: 42px;
+    margin: -9px 0 -12px;
+    color: var(--team);
+}
+
+.marker .rotor {
+    width: 28px;
+    height: 28px;
 }
 
 .hero-copy {
@@ -338,7 +420,7 @@ button:focus-visible {
     max-width: 660px;
     margin: 24px auto 36px;
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-    color: var(--muted);
+    color: #d5dbe3;
 }
 
 .hero .store-buttons {
@@ -357,9 +439,10 @@ button:focus-visible {
     padding: 0 24px;
 }
 
+/* The mockup is lit for a white studio; dim it so the hardware does not outshine the headline. */
 .hero-visual img {
     width: 100%;
-    filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.6));
+    filter: brightness(0.82) contrast(1.06) saturate(0.92) drop-shadow(0 40px 60px rgba(0, 0, 0, 0.6));
 }
 
 /* Sections */
@@ -377,16 +460,6 @@ button:focus-visible {
     max-width: 720px;
     margin: 0 auto 56px;
     text-align: center;
-}
-
-.kicker {
-    display: block;
-    margin-bottom: 12px;
-    color: var(--gold);
-    font-size: 13px;
-    font-weight: 650;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .section h2 {
@@ -561,9 +634,6 @@ button:focus-visible {
 .tile-map {
     grid-column: span 4;
     min-height: 520px;
-    background:
-        radial-gradient(60% 70% at 85% 100%, rgba(255, 152, 32, 0.14), transparent 70%),
-        var(--surface);
 }
 
 .tile-map .tile-copy,
@@ -621,9 +691,6 @@ button:focus-visible {
     align-items: center;
     gap: 24px;
     padding: 12px;
-    background:
-        radial-gradient(40% 120% at 100% 50%, rgba(255, 206, 4, 0.08), transparent 70%),
-        var(--surface);
 }
 
 .tile-host .tile-copy {
@@ -672,20 +739,6 @@ button:focus-visible {
 }
 
 /* Download */
-
-.download {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-}
-
-.download::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(50% 60% at 50% 0%, rgba(255, 152, 32, 0.14), transparent 70%);
-}
 
 .platform {
     align-items: center;
@@ -786,19 +839,21 @@ button:focus-visible {
 
 /* How it works */
 
+/* The recording leads at full size, with the four points in two columns underneath. */
 .split {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
     gap: 56px;
-    align-items: center;
 }
 
+/* 4:3 recording. The height cap keeps the whole clip on screen below the nav on short windows. */
 .frame {
+    width: min(100%, 960px, (100vh - var(--nav-height) - 64px) * 4 / 3);
+    margin: 0 auto;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
     overflow: hidden;
     background: #000;
-    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9), 0 0 80px -40px rgba(255, 206, 4, 0.35);
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
 }
 
 .frame video {
@@ -807,7 +862,8 @@ button:focus-visible {
 
 .checks {
     display: grid;
-    gap: 26px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 56px;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -886,9 +942,7 @@ button:focus-visible {
     border: 1px solid var(--border-strong);
     border-radius: 24px;
     text-align: center;
-    background:
-        radial-gradient(70% 120% at 50% 0%, rgba(255, 152, 32, 0.16), transparent 70%),
-        var(--surface);
+    background: var(--surface);
 }
 
 .cta p {
@@ -901,17 +955,7 @@ button:focus-visible {
 /* Document pages */
 
 .page-head {
-    position: relative;
-    isolation: isolate;
     padding: calc(var(--nav-height) + 80px) 0 72px;
-}
-
-.page-head::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(50% 70% at 20% 0%, rgba(255, 152, 32, 0.14), transparent 70%);
 }
 
 .page-head h1 {
@@ -921,11 +965,12 @@ button:focus-visible {
     letter-spacing: -0.03em;
 }
 
+/* Lighter than --muted so it holds at least 7:1 over the brightest roads in the map behind it. */
 .page-head .lede {
     max-width: 680px;
     margin-top: 20px;
     font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-    color: var(--muted);
+    color: #d5dbe3;
 }
 
 .page-head .lede-strong {
@@ -941,7 +986,7 @@ button:focus-visible {
 .page-meta {
     margin-top: 28px;
     font-size: 14px;
-    color: var(--muted);
+    color: #b8c1cd;
 }
 
 .doc-section {
@@ -1314,16 +1359,27 @@ button:focus-visible {
     }
 }
 
+/* Below this width the markers would run into the headline, so the map goes bare. */
+@media (max-width: 1239px) {
+    .hero-markers {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .section {
         padding: 72px 0;
     }
 
     .grid-3,
-    .split,
+    .checks,
     .doc,
     .channels {
         grid-template-columns: 1fr;
+    }
+
+    .checks {
+        gap: 26px;
     }
 
     .tabs {
@@ -1408,6 +1464,10 @@ button:focus-visible {
 @media (max-width: 520px) {
     body {
         font-size: 16px;
+    }
+
+    .hero::before {
+        background-image: url('/hero-map-mobile.avif');
     }
 
     .hero {
