@@ -1,0 +1,176 @@
+name: PR Screenshots
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+concurrency:
+  group: pr-screenshots
+  cancel-in-progress: false
+
+env:
+  BRANCH: pr-screenshots
+
+jobs:
+  capture:
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+
+      - name: Checkout base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build PR
+        run: npm install && npm run build
+
+      - name: Build base
+        working-directory: base
+        run: npm install && npm run build
+
+      - name: Take screenshots
+        run: |
+          node bin/screenshots.js shots/before base/dist
+          node bin/screenshots.js shots/after dist
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/
+          retention-days: 1
+
+  publish:
+    needs: capture
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Download screenshots
+        uses: actions/download-artifact@v4
+        with:
+          name: screenshots
+          path: shots
+
+      - name: Publish changed pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+
+          git init -q out
+          cd out
+          if git fetch -q --depth=1 "$REMOTE" "$BRANCH"; then
+            git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          fi
+          rm -rf "pr-$PR"
+
+          raw="https://raw.githubusercontent.com/$REPO/$BRANCH/pr-$PR"
+          body=../comment.md
+          echo "<!-- pr-screenshots -->" > "$body"
+          echo "## Screenshots" >> "$body"
+          echo >> "$body"
+
+          cell() {
+            if [ -f "../shots/$1/$2.png" ]; then
+              mkdir -p "pr-$PR/$1"
+              cp "../shots/$1/$2.png" "pr-$PR/$1/$2.png"
+              echo "<img src=\"$raw/$1/$2.png?v=$SHA\" width=\"$3\">"
+            else
+              echo "_none_"
+            fi
+          }
+
+          changed=0
+          pages=$(cd ../shots && ls before after 2>/dev/null | sed -n 's/-desktop\.png$//p' | sort -u)
+          for page in $pages; do
+            same=1
+            for device in desktop mobile; do
+              cmp -s "../shots/before/$page-$device.png" "../shots/after/$page-$device.png" || same=0
+            done
+            [ "$same" = 1 ] && continue
+            changed=$((changed + 1))
+
+            {
+              echo "<details open>"
+              echo "<summary><strong>$page.html</strong></summary>"
+              echo
+              echo "| | Before | After |"
+              echo "|---|---|---|"
+              echo "| Desktop | $(cell before "$page-desktop" 420) | $(cell after "$page-desktop" 420) |"
+              echo "| Mobile | $(cell before "$page-mobile" 200) | $(cell after "$page-mobile" 200) |"
+              echo
+              echo "</details>"
+              echo
+            } >> "$body"
+          done
+
+          if [ "$changed" = 0 ]; then
+            echo "No page looks different from the base branch." >> "$body"
+            echo >> "$body"
+          fi
+          echo "Updated for $SHA" >> "$body"
+
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q --allow-empty -m "PR screenshots"
+          git push -q -f "$REMOTE" "HEAD:refs/heads/$BRANCH"
+
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- pr-screenshots -->")) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@"$body" > /dev/null
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -F body=@"$body" > /dev/null
+          fi
+
+  cleanup:
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Remove screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+
+          git init -q out
+          cd out
+          git fetch -q --depth=1 "$REMOTE" "$BRANCH" || exit 0
+          git checkout -q FETCH_HEAD -- . 2>/dev/null || true
+          [ -d "pr-$PR" ] || exit 0
+          rm -rf "pr-$PR"
+
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q --allow-empty -m "PR screenshots"
+          git push -q -f "$REMOTE" "HEAD:refs/heads/$BRANCH"
+
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- pr-screenshots -->")) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            printf '<!-- pr-screenshots -->\n## Screenshots\n\nRemoved when this pull request was closed.\n' > ../comment.md
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@../comment.md > /dev/null
+          fi
