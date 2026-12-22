@@ -928,6 +928,11 @@ button:focus-visible {
     color: var(--muted);
 }
 
+.page-head .lede-strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
 .page-head .actions {
     justify-content: flex-start;
     margin-top: 32px;
@@ -1006,6 +1011,22 @@ button:focus-visible {
 
 .doc-body p {
     color: var(--muted);
+}
+
+.doc-body p + p {
+    margin-top: 16px;
+}
+
+.doc-body ul {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.doc-body li::marker {
+    color: var(--gold);
 }
 
 .doc-body strong {
@@ -1088,6 +1109,86 @@ button:focus-visible {
     color: var(--muted);
     font-size: 13px;
     font-weight: 400;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    margin-top: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.tab-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px;
+    border-right: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.tab-list button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 15.5px;
+    font-weight: 550;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.tab-list button:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tab-list button[aria-selected='true'] {
+    color: var(--text);
+    background: rgba(255, 206, 4, 0.1);
+}
+
+.tab-list .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.tab-list button[aria-selected='true'] .icon {
+    color: var(--gold);
+}
+
+.tab-panel {
+    min-height: 372px;
+    padding: 32px;
+}
+
+.tab-panel > .icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+    color: var(--gold);
+    stroke-width: 1.5;
+}
+
+.tab-panel h3 {
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+
+.tab-panel .defs {
+    margin-top: 20px;
 }
 
 .channels {
@@ -1223,6 +1324,22 @@ button:focus-visible {
     .doc,
     .channels {
         grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tab-list {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .tab-panel {
+        min-height: 0;
+        padding: 24px;
     }
 
     .doc {
