@@ -76,13 +76,13 @@
                 <span class="kicker">Security</span>
                 <h1>Responsible Disclosure</h1>
                 <p class="lede">
-                    If you believe you have found a security vulnerability in CloudTAK, please let us know right away. We pay independent researchers for qualifying reports, up to $1,000 USD for a single vulnerability.
+                    If you believe you have found a security vulnerability in CloudTAK, please let us know right away. We may award a bounty to independent researchers for qualifying reports, up to $1,000 USD for a single vulnerability. A qualifying report demonstrates a real vulnerability with a proof of concept you have run yourself.
                 </p>
                 <div class="actions">
                     <a href="#reporting" class="btn btn-primary">Submit a report</a>
-                    <a href="#rewards" class="btn btn-ghost">Reward matrix</a>
+                    <a href="#rewards" class="btn btn-ghost">Bounty matrix</a>
                 </div>
-                <p class="page-meta">Last updated: December 22, 2026</p>
+                <p class="page-meta">Last updated: December 25, 2026</p>
             </div>
         </section>
 
@@ -92,7 +92,10 @@
                     <h2>On this page</h2>
                     <ul>
                         <li><a href="#scope">Program scope</a></li>
-                        <li><a href="#rewards">Reward matrix</a></li>
+                        <li><a href="#rewards">Bounty matrix</a></li>
+                        <li><a href="#requirements">Report requirements</a></li>
+                        <li><a href="#ai">AI-assisted research</a></li>
+                        <li><a href="#limits">Submission limits</a></li>
                         <li><a href="#rules">Rules and conditions</a></li>
                         <li><a href="#payment">Payment</a></li>
                         <li><a href="#reporting">Reporting</a></li>
@@ -102,7 +105,8 @@
                 <div class="doc-body">
                     <section id="scope">
                         <h2>Program scope</h2>
-                        <p>All vulnerabilities may be reported, but the following conditions must be met to be considered <strong>in-scope</strong> for a potential monetary payout.</p>
+                        <p>This program is run by the Colorado Division of Fire Prevention and Control, Center of Excellence for Advanced Technology Aerial Firefighting (&ldquo;we&rdquo;, &ldquo;us&rdquo;). A &ldquo;bounty&rdquo; is a payment we may choose to make for a qualifying report.</p>
+                        <p>All vulnerabilities may be reported, but the following conditions must be met to be considered <strong>in-scope</strong> for a potential bounty.</p>
                         <dl class="defs">
                             <div>
                                 <dt>GitHub projects</dt>
@@ -110,20 +114,24 @@
                             </div>
                             <div>
                                 <dt>Production environments</dt>
-                                <dd>Any vulnerability found on <strong>cotak.gov</strong> or any of its subdomains qualifies as in-scope.</dd>
+                                <dd>Any vulnerability found on <strong>cotak.gov</strong> or any of its subdomains qualifies as in-scope, subject to the limits below.</dd>
+                            </div>
+                            <div>
+                                <dt>Testing cotak.gov</dt>
+                                <dd>Use only accounts that you own or that we gave you. Do not access, change, copy or keep data that is not yours; if you come across such data, stop and report it. Do not degrade the service for other users. Activity outside these limits is not authorized.</dd>
                             </div>
                         </dl>
                     </section>
 
                     <section id="rewards">
-                        <h2>Reward matrix</h2>
-                        <p>Payout decisions are based on the true impact, exploitability, and complexity of the reported vulnerability. The maximum reward for a single vulnerability submission is $1,000 USD.</p>
+                        <h2>Bounty matrix</h2>
+                        <p>Bounty decisions are based on the demonstrated impact, exploitability, and complexity of the reported vulnerability, not on the severity claimed in the report. The ranges below are guidelines, and we decide the amount in each case. The maximum bounty for a single vulnerability is $1,000 USD.</p>
                         <div class="table-wrap">
                             <table class="matrix">
                                 <thead>
                                     <tr>
                                         <th scope="col">Severity</th>
-                                        <th scope="col">Payout (USD)</th>
+                                        <th scope="col">Bounty guideline (USD)</th>
                                         <th scope="col">Description and examples</th>
                                     </tr>
                                 </thead>
@@ -146,17 +154,49 @@
                                     <tr>
                                         <th scope="row">Low</th>
                                         <td class="payout">$25 &ndash; $99</td>
-                                        <td>Issues that pose a minor security risk or require extremely unlikely circumstances to exploit. Examples include Open Redirects, minor misconfigurations, or informational disclosures (e.g., detailed server version banners, internal IP addresses).</td>
+                                        <td>Issues that pose a minor but demonstrated security risk, or that require unlikely circumstances to exploit. Examples include Open Redirects or a misconfiguration with a demonstrated security effect.</td>
                                     </tr>
                                     <tr>
                                         <th scope="row">Info</th>
-                                        <td class="payout">$0 <small>Swag / Hall of Fame</small></td>
-                                        <td>Non-exploitable bugs that present a theoretical security risk, best-practice suggestions, SSL/TLS configuration issues, or issues explicitly listed as out-of-scope.</td>
+                                        <td class="payout">$0 <small>Our Thanks</small></td>
+                                        <td>Non-exploitable bugs that present a theoretical security risk, best-practice suggestions, missing security headers, informational disclosures (e.g., server version banners, internal IP addresses), SSL/TLS configuration issues, or issues explicitly listed as out-of-scope.</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <p class="note">All payout amounts are in USD.</p>
+                        <p class="note">All bounty amounts are in USD.</p>
+                    </section>
+
+                    <section id="requirements">
+                        <h2>Report requirements</h2>
+                        <p>To be eligible for a bounty, a report must include all of the following.</p>
+                        <ul>
+                            <li>The affected project, the version or commit, and the file or endpoint.</li>
+                            <li>A proof of concept that you ran yourself, together with its output. Run it on your own deployment of the latest published release of the affected project. For a vulnerability that only exists on cotak.gov, run it within the cotak.gov testing limits.</li>
+                            <li>The access an attacker needs before the attack, and the impact that you demonstrated.</li>
+                        </ul>
+                        <p>The following are not eligible for a bounty.</p>
+                        <ul>
+                            <li>Theoretical issues with no working proof of concept.</li>
+                            <li>Output from a scanner, static analysis tool or AI tool that you have not verified.</li>
+                            <li>Missing best practices or hardening suggestions with no demonstrated security impact.</li>
+                            <li>Behavior that is documented or intended, as determined by us.</li>
+                            <li>Issues that only exist when part of the system is deployed without the components that normally handle the case.</li>
+                            <li>Weaknesses caused by a limitation of a third-party service that we cannot change.</li>
+                        </ul>
+                        <p>Submit one vulnerability per report. Reports that share a root cause are treated as a single vulnerability.</p>
+                    </section>
+
+                    <section id="ai">
+                        <h2>AI-assisted research</h2>
+                        <p>You may use AI tools in your research, and you must say so in the report. Reports are judged on the evidence they contain, whichever tools produced them.</p>
+                        <p>You must personally reproduce each finding before you submit it, and you must be able to answer questions about it. Reports that cite code that does not exist, or that include fabricated output, will be closed without a detailed response.</p>
+                    </section>
+
+                    <section id="limits">
+                        <h2>Submission limits</h2>
+                        <p>Each researcher may have at most 3 reports open for bounty consideration at one time. A report is open until we tell you our decision on it. We still accept reports beyond this limit, but they are not eligible for a bounty unless we agreed to them beforehand. Critical vulnerabilities with a working proof of concept are exempt from this limit.</p>
+                        <p>Reports that do not meet the report requirements may be closed without review. Researchers who submit several reports that we find invalid may lose eligibility for bounties.</p>
                     </section>
 
                     <section id="rules">
@@ -164,11 +204,19 @@
                         <dl class="defs">
                             <div>
                                 <dt>Assessment</dt>
-                                <dd>The CloudTAK team reserves the right to determine whether a reported vulnerability is in-scope, and to determine if and how much a payout is made.</dd>
+                                <dd>We decide whether a reported vulnerability is in-scope, whether a bounty is awarded, and its amount. Our decisions are final. Each report is assessed under the terms published on this page on the date we received it, subject to the availability of funds.</dd>
+                            </div>
+                            <div>
+                                <dt>Availability of funds</dt>
+                                <dd>Bounties are subject to available funds. We may suspend or end this program at any time, including for reports that we have received and not yet paid.</dd>
+                            </div>
+                            <div>
+                                <dt>Changes to these terms</dt>
+                                <dd>We reserve the right to change these terms at any time and for any reason, including to meet fiscal obligations or in response to large volumes of reports.</dd>
                             </div>
                             <div>
                                 <dt>First to report</dt>
-                                <dd>To qualify for a reward, you must be the first researcher to report the specific vulnerability. Duplicate reports will not be rewarded.</dd>
+                                <dd>To be eligible for a bounty, you must be the first researcher to report the specific vulnerability, by the time we received the report on either reporting channel. Duplicate reports are not eligible.</dd>
                             </div>
                             <div>
                                 <dt>Confidentiality</dt>
@@ -176,7 +224,7 @@
                             </div>
                             <div>
                                 <dt>Prohibited actions</dt>
-                                <dd>Social engineering (including phishing), physical attacks against our employees or infrastructure, and automated scanning using disruptive tools are strictly prohibited and ineligible for rewards.</dd>
+                                <dd>Social engineering (including phishing), physical attacks against our employees or infrastructure, and automated scanning using disruptive tools are not authorized, and make a report ineligible for a bounty.</dd>
                             </div>
                             <div>
                                 <dt>Out of scope</dt>
@@ -187,12 +235,13 @@
 
                     <section id="payment">
                         <h2>Payment</h2>
-                        <p>Payouts are made exclusively through <a href="https://github.com/sponsors">GitHub Sponsors</a>. Researchers must have a GitHub Sponsors profile enabled on their account to receive a reward; no other payment methods are available.</p>
+                        <p>Bounties are paid exclusively through <a href="https://github.com/sponsors">GitHub Sponsors</a>. Researchers must have a GitHub Sponsors profile enabled on their account to receive a bounty; no other payment methods are available. We send one payment at a time to each researcher, and an earlier payment must clear before the next is sent. You are responsible for any taxes on a bounty.</p>
+                        <p>A bounty is a discretionary honorarium in recognition of a qualifying report. This program is not a legal contract, and nothing on this page creates an obligation to pay.</p>
                     </section>
 
                     <section id="reporting">
                         <h2>Reporting</h2>
-                        <p>Vulnerabilities can be submitted through either of the following channels. Please include steps to reproduce, potential impact, and any supporting evidence.</p>
+                        <p>Vulnerabilities can be submitted through either of the following channels. Each report must meet the <a href="#requirements">report requirements</a>.</p>
                         <div class="grid channels">
                             <div class="card">
                                 <h3>Email</h3>
