@@ -1062,7 +1062,8 @@ button:focus-visible {
     margin-top: 16px;
 }
 
-.doc-body ul {
+.doc-body ul,
+.doc-body ol {
     display: grid;
     gap: 10px;
     margin: 20px 0 0;
@@ -1072,6 +1073,17 @@ button:focus-visible {
 
 .doc-body li::marker {
     color: var(--gold);
+}
+
+.doc-body ol + p {
+    margin-top: 16px;
+}
+
+.doc-body .clause {
+    margin-right: 6px;
+    color: var(--gold);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
 }
 
 .doc-body strong {
