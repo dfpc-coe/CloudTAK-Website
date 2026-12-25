@@ -105,15 +105,15 @@
                     <section id="scope">
                         <h2>1. Program scope</h2>
                         <p><span class="clause">1.1</span> This program is run by the Colorado Division of Fire Prevention and Control, Center of Excellence for Advanced Technology Aerial Firefighting (&ldquo;we&rdquo;, &ldquo;us&rdquo;). A &ldquo;bounty&rdquo; is a payment we may choose to make for a qualifying report.</p>
-                        <p><span class="clause">1.2</span> All vulnerabilities may be reported, but the following conditions must be met to be considered <strong>in-scope</strong> for a potential bounty.</p>
+                        <p><span class="clause">1.2</span> All vulnerabilities may be reported, but a report is <strong>in-scope</strong> for a potential bounty only if it meets both of the following conditions.</p>
                         <dl class="defs">
                             <div>
                                 <dt><span class="clause">1.3</span> GitHub projects</dt>
                                 <dd>The affected project must be hosted under the <a href="https://github.com/dfpc-coe">github.com/dfpc-coe</a> organization. If the vulnerability exists in a third-party library, it must be demonstrably exploitable via the CloudTAK project and not merely a theoretical exploit in a library that CloudTAK happens to use.</dd>
                             </div>
                             <div>
-                                <dt><span class="clause">1.4</span> Production environments</dt>
-                                <dd>Any vulnerability found on <strong>cotak.gov</strong> or any of its subdomains qualifies as in-scope, subject to the limits below.</dd>
+                                <dt><span class="clause">1.4</span> Deployed to cotak.gov</dt>
+                                <dd>The affected project must be deployed as part of <strong>cotak.gov</strong> or one of its subdomains. Projects in the organization that are not deployed there, such as experimental or archived repositories, are not in-scope.</dd>
                             </div>
                             <div>
                                 <dt><span class="clause">1.5</span> Testing cotak.gov</dt>
