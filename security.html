@@ -81,7 +81,7 @@
                     <a href="#reporting" class="btn btn-primary">Submit a report</a>
                     <a href="#rewards" class="btn btn-ghost">Bounty matrix</a>
                 </div>
-                <p class="page-meta">Last updated: December 25, 2026</p>
+                <p class="page-meta">Last updated: December 29, 2026</p>
             </div>
         </section>
 
@@ -215,7 +215,7 @@
                             </div>
                             <div>
                                 <dt><span class="clause">6.4</span> First to report</dt>
-                                <dd>To be eligible for a bounty, you must be the first researcher to report the specific vulnerability, by the time we received the report on either reporting channel. Duplicate reports are not eligible.</dd>
+                                <dd>To be eligible for a bounty, you must be the first researcher to report the specific vulnerability, by the time we received the report, whichever reporting channel was used. Duplicate reports are not eligible.</dd>
                             </div>
                             <div>
                                 <dt><span class="clause">6.5</span> Confidentiality</dt>
@@ -240,17 +240,19 @@
 
                     <section id="reporting">
                         <h2>8. Reporting</h2>
-                        <p><span class="clause">8.1</span> Vulnerabilities can be submitted through either of the following channels. Each report must meet the <a href="#requirements">report requirements</a>.</p>
+                        <p><span class="clause">8.1</span> Please submit reports as a GitHub Security Advisory (GHSA), using <a href="https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately">private vulnerability reporting</a> on the repository of the affected project. If you are unsure which repository is affected, or the vulnerability only exists on cotak.gov, report it on <a href="https://github.com/dfpc-coe/CloudTAK">dfpc-coe/CloudTAK</a>. Each report must meet the <a href="#requirements">report requirements</a>.</p>
+                        <p><span class="clause">8.2</span> An advisory keeps the report private, lets us work on the fix with you, and records the GitHub account that a bounty is paid to. Never report a vulnerability in a public issue, discussion or pull request.</p>
+                        <p><span class="clause">8.3</span> If you are unable to use GitHub, you may send the report by email instead. Reports received by email take longer to process.</p>
                         <div class="grid channels">
                             <div class="card">
-                                <h3>Email</h3>
-                                <p>Send a detailed report to the COTAK team.</p>
-                                <a class="card-link" href="mailto:support@cotak.gov">support@cotak.gov <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                                <h3>GitHub Security Advisory</h3>
+                                <p>The requested channel. Open a private advisory on the affected repository.</p>
+                                <a class="card-link" href="https://github.com/dfpc-coe/CloudTAK/security/advisories/new">Report a vulnerability <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                             </div>
                             <div class="card">
-                                <h3>GitHub</h3>
-                                <p>Use private vulnerability reporting on the relevant repository.</p>
-                                <a class="card-link" href="https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately">How to report privately <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                                <h3>Email</h3>
+                                <p>Only if you are unable to use GitHub.</p>
+                                <a class="card-link" href="mailto:support@cotak.gov">support@cotak.gov <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                             </div>
                         </div>
                     </section>
